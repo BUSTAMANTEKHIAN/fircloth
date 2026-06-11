@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Photo Editor</title>
+
+    <script>
+        if (sessionStorage.getItem("loggedIn") !== "true") {
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+
+    <div class="logo">📸 AI Editor</div>
+
+    <nav class="nav-right">
+
+        <div class="profile-wrap">
+
+            <button class="profile-btn" onclick="toggleMenu()">
+                    <img id="navAvatar" src="https://via.placeholder.com/40?text=👤" class="avatar">            </button>
+
+            <div id="dropdownMenu" class="dropdown-menu">
+
+                <div class="profile-top">
+                    <img src="https://i.pravatar.cc/60" class="avatar-large">
+                    <div>
+                        <h4>My Profile</h4>
+                        <small>@user</small>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <a href="edit-profile.html">👤 Edit Profile</a>
+                <a href="privacy.html">🔒 Privacy Settings</a>
+                <a href="account.html">🛡 Account & Security</a>
+                <a href="about.html">ℹ️ About</a>
+
+                <div class="divider"></div>
+
+                <button onclick="logout()" class="logout-btn">Log out</button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<div class="container">
+
+    <h2 id="welcome"></h2>
+
+    <img id="profilePreview"
+         src="https://via.placeholder.com/120"
+         alt="Profile Picture">
+
+    <br><br>
+
+    <input type="file"
+           id="profilePic"
+           accept="image/*">
+
+    <br><br>
+
+    <h3>AI Prompt</h3>
+
+    <input
+        type="text"
+        id="prompt"
+        placeholder="Example: Make it cinematic, luxury, travel, Korean style">
+
+    <div class="prompt-suggestions">
+    <button onclick="setPrompt('Luxury lifestyle photo')">💎 Luxury</button>
+
+    <button onclick="setPrompt('Cinematic movie scene')">🎬 Cinematic</button>
+
+    <button onclick="setPrompt('Korean aesthetic portrait')">🇰🇷 Korean</button>
+
+    <button onclick="setPrompt('Travel influencer photo')">✈️ Travel</button>
+
+    <button onclick="setPrompt('Food blogger style')">🍔 Food</button>
+
+    <button onclick="setPrompt('Cyberpunk neon city')">🌃 Cyberpunk</button>
+
+    <button onclick="setPrompt('Anime illustration style')">🎨 Anime</button>
+
+    <button onclick="setPrompt('Dreamy soft lighting')">☁️ Dreamy</button>
+</div>
+
+    <button onclick="generateImage()">
+    ✨ Generate AI Image
+</button>
+
+<br><br>
+
+    <img id="aiResult"
+        style="max-width:100%; border-radius:20px;">
+    
+    <br><br>
+
+    <button onclick="generateAIStyle()">
+        ✨ Generate AI Edit
+    </button>
+
+    <div class="logo">📸✨</div>
+
+    <h1>AI Instagram Photo Editor</h1>
+
+    <button onclick="logout()">
+        Logout
+    </button>
+
+    <p>Create aesthetic collages with one click.</p>
+
+    <input type="file"
+           id="imageInput"
+           accept="image/*"
+           multiple>
+
+    <h3>Choose Style</h3>
+
+    <select id="filter">
+        <option value="none">Original</option>
+        <option value="grayscale(100%)">Black & White</option>
+        <option value="sepia(100%)">Vintage</option>
+        <option value="contrast(150%)">Cinematic</option>
+        <option value="brightness(120%)">Bright</option>
+    </select>
+
+    <h3>AI Presets</h3>
+
+    <button onclick="instagramEdit()">
+        Instagram Aesthetic
+    </button>
+
+    <button onclick="luxuryEdit()">
+        Luxury Style
+    </button>
+
+    <button onclick="travelEdit()">
+        Travel Influencer
+    </button>
+
+    <button onclick="foodEdit()">
+        Food Blogger
+    </button>
+
+    <br><br>
+
+    <button onclick="createCollage()">
+        Create Collage
+    </button>
+
+    <br><br>
+
+    <canvas id="canvas"></canvas>
+
+    <br><br>
+
+    <button onclick="downloadImage()">
+        Download
+    </button>
+
+    <div class="footer">
+        Made with AI • Instagram Style Editor
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
